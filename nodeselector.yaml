@@ -1,0 +1,37 @@
+# kubectl label node <node-name> disktype=ssd
+
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nginx-pod
+  labels:
+    env: test
+spec:
+  containers:
+  - name: nginx
+    image: nginx
+  nodeSelector:
+    perf: high
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nodeselector-deployment
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: nginx
+  template:
+    metadata:
+      labels:
+        app: nginx
+    spec:
+      nodeSelector:
+        perf: low
+      containers:
+      - name: nginx
+        image: nginx
+            

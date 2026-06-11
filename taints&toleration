@@ -1,0 +1,49 @@
+# kubectl taint nodes <node-name> env=prod:NoSchedule
+
+
+# Deployment WITHOUT Toleration
+
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: taint-test
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: taint-test
+  template:
+    metadata:
+      labels:
+        app: taint-test
+    spec:
+      containers:
+      - name: nginx
+        image: nginx
+
+# Add Toleration
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: toleration-test
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: tol-test
+  template:
+    metadata:
+      labels:
+        app: tol-test
+    spec:
+      tolerations:
+      - key: "env"
+        operator: "Equal"
+        value: "prod"
+        effect: "NoSchedule"
+
+      containers:
+      - name: nginx
+        image: nginx
